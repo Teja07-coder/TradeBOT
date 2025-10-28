@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  swing-bot:
+    build: .
+    container_name: swing-trading-assistant
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+    environment:
+      - NEWSAPI_KEY=${NEWSAPI_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - WATCHLIST=${WATCHLIST}
+      - SCHEDULER_INTERVAL_MINUTES=${SCHEDULER_INTERVAL_MINUTES:-120}
+      - DB_PATH=./data/signals.db
+    restart: unless-stopped
+
